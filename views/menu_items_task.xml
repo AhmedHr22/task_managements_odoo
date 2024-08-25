@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <menuitem id="task_item_side_menu" name="gestionnaire des taches">
+            <menuitem id="task_item_appbar_menu" name="tache" action='task_action_view'/>
+            <menuitem id='category_item_appbar_menu' name='categorie' action="category_action_view"/>
+        </menuitem>   
+    
+    </data>
+</odoo>

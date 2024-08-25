@@ -1,12 +1,12 @@
 {
-    'name':'task_managements',
+    'name':'Module de gestion des taches',
     'depends':['base'],
     'data':[
         "security/ir.model.access.csv",
+        "data/category.management.csv",
         "views/task.xml",
         "views/category.xml",
         "views/menu_items_task.xml",
-        "data/category.managements.csv"
     ],
     'license':'LGPL-3',
     'installable':True,

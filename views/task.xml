@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="task_form_view" model="ir.ui.view">
+            <field name="name">task form</field>
+            <field name="model">task.management</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box">
+                            <button name="start_handler" string="Commencer" type="object" attrs="{'invisible': [('state', '!=', 'brouillon')],'readonly':[('state','=','terminer')]}"/>
+                            <button name="in_draft_handler" string="Remettre au brouillon" type="object" attrs="{'invisible': [('state', '!=', 'en cour')],'readonly':[('state','=','terminer')]}"/>
+                            <button name="terminate_handler" string="Terminer" type="object" attrs="{'invisible': [('state', '!=', 'en cour')],'readonly':[('state','=','terminer')]}"/>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="title" attrs="{'readonly':[('state','!=','brouillon')]}"/>
+                                <field name="due_date" attrs="{'readonly':[('state','!=','brouillon')]}"/>
+                                <field name="delay" attrs ="{'readonly':[('state','=','terminer')]}"/>
+                            </group>
+                            <group>
+                                <field name="priority" attrs="{'readonly':[('state','=','terminer')]}"/>
+                                <field name="patern" attrs="{'readonly':[('state','=','terminer')],'invisible':[('priority','!=','haute')],'required':[('priority','=','haute')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="category_id" attrs="{'readonly':[('state','=','terminer')]}" widget="Many2many_tags"/>
+                            <field name="description" attrs="{'readonly':[('state','=','terminer')]}"/>
+                        </group>
+                        
+                       
+                        
+
+                    </sheet>
+                </form>
+            </field> 
+        </record>
+
+        <record id="task_tree_view" model="ir.ui.view">
+            <field name="name">task tree</field>
+            <field name="model">task.management</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="description"/>
+                    <field name="priority"/>
+                    <field name="delay"/>
+                    <field name="patern"/>
+                    <field name="state"/>
+                    <field name="title"/>
+                    <field name="due_date"/>   
+                </tree>
+            </field>
+        </record>
+
+        <record id="task_action_view" model="ir.actions.act_window">
+            <field name="name">task action</field>
+            <field name="res_model">task.management</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        
+    </data>
+</odoo>
