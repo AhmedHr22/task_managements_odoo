@@ -11,5 +11,14 @@ class Category(models.Model):
 
     titled = fields.Char(string='Intitulé',required=True)
 
+    def task_by_category_action(self):
+        return {
+            'name':'task by categorie action',
+            'type' : 'ir.actions.act_window',
+            'view_mode': 'tree,form',
+            'res_model':'task.management',
+            'domain':[('category_id','=',self.id)]
+        }
+
 
 

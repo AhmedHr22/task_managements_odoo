@@ -11,6 +11,7 @@ class Task(models.Model):
 
     due_date = fields.Date(string="Date échéance")
     delay = fields.Boolean(string="Retard",default=False,compute='compute_delay')
+    
     priority = fields.Selection(
         [("basse","Basse"),
          ("moyenne","Moyenne"),
@@ -21,6 +22,7 @@ class Task(models.Model):
          )
     patern = fields.Char(string="Motif")
     category_id = fields.Many2one('category.management', string='Catégorie')
+    user_id = fields.Many2one('res.users',string='utilisateur',default=lambda self: self.env.user)
     state = fields.Selection([
         ("brouillon","Brouillon"),
         ("en cour","En cour"),

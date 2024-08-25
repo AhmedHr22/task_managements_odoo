@@ -6,7 +6,9 @@
         "data/category.management.csv",
         "views/task.xml",
         "views/category.xml",
+        "views/user.xml",
         "views/menu_items_task.xml",
+        
     ],
     'license':'LGPL-3',
     'installable':True,

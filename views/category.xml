@@ -6,6 +6,9 @@
             <field name="arch" type="xml">
                 <form>
                     <sheet>
+                        <div class="oe_button_box">
+                             <button name="task_by_category_action" type="object" class="oe_stat_button" string="tache"/>   
+                        </div>
                         <group>
                             <field name="titled" />
                         </group>
@@ -13,6 +16,8 @@
                 </form>
             </field>
         </record>
+
+ 
 
         <record id="category_tree_view" model="ir.ui.view">
             <field name="name">category tree</field>
