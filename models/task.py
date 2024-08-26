@@ -43,15 +43,15 @@ class Task(models.Model):
         #     if rec.due_date < datetime.now():
         #         rec.delay = False
     
-    def start_handler(self):
+    def start(self):
         for rec in self:
             rec.state = 'en cour'
 
-    def in_draft_handler(self):
+    def in_draft(self):
         for rec in self:
             rec.state = "brouillon"
 
-    def terminate_handler(self):
+    def terminate(self):
         for rec in self:
             rec.state = "terminer"
 

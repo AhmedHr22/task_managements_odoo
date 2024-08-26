@@ -7,7 +7,7 @@
                 <form>
                     <sheet>
                         <div class="oe_button_box">
-                             <button name="task_by_category_action" type="object" class="oe_stat_button" string="tache"/>   
+                             <button name="task_by_category_action" icon="fa-book" type="object" class="oe_stat_button" string="tache"/>   
                         </div>
                         <group>
                             <field name="titled" />
