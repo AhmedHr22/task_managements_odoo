@@ -28,6 +28,7 @@
                                 <field name="patern" attrs="{'readonly':[('state','=','terminer')],'invisible':[('priority','!=','haute')],'required':[('priority','=','haute')]}"/>
                             </group>
                         </group>
+                        
                         <group>
                             <field name="category_id" attrs="{'readonly':[('state','=','terminer')]}" widget="Many2many_tags"/>
                             <field name="description" attrs="{'readonly':[('state','=','terminer')]}"/>
@@ -52,7 +53,8 @@
                     <field name="patern"/>
                     <field name="state"/>
                     <field name="title"/>
-                    <field name="due_date"/>   
+                    <field name="due_date"/>
+                    <field name="user_id" readonly="1"/>
                 </tree>
             </field>
         </record>

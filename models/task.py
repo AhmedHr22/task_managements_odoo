@@ -28,6 +28,7 @@ class Task(models.Model):
         ("en cour","En cour"),
         ("terminer","Terminer")],
         default="brouillon",required=True,string="Etat")
+    depandance = fields.Boolean(,string="Depandance")
 
     @api.depends('due_date')
     def compute_delay(self):
@@ -38,13 +39,16 @@ class Task(models.Model):
             else :
                 rec.delay = False
             
-
         # for rec in self:
         #     if rec.due_date < datetime.now():
         #         rec.delay = False
     
+    def verify_dependency(self):
+        for rec in self:
+            
     def start(self):
         for rec in self:
+
             rec.state = 'en cour'
 
     def in_draft(self):
