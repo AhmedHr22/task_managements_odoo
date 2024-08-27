@@ -9,8 +9,6 @@
             <field name="perm_create" eval="True"/>
             <field name="perm_read" eval="True" />
             <field name="domain_force">[('user_id','=',user.id)]</field>
-            <!-- <field name="domain_force">['|',('user_id','=',user.id),('user_id','!=',user.id)]</field> -->
-            <!-- <field name="domain_force">['|',('user_id','=',user.id),('user_id','=',False)]</field> -->
         </record>
 
         <record id="task_manager_rule" model="ir.rule">
