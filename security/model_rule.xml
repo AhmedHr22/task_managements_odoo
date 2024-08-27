@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+        <record id="task_user_rule" model="ir.rule">
+            <field name="name"> rule for user : can see all the tasks but can only modify there own tasks</field>
+            <field name="model_id" ref="model_task_management"/>
+            <field name="groups" eval="[Command.link(ref('group_task_user'))]"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_read" eval="True" />
+            <field name="domain_force">[('user_id','=',user.id)]</field>
+        </record>
+
+        <record id="task_manager_rule" model="ir.rule">
+            <field name="name">manager can access every tasks and update and delete every task</field>
+            <field name="model_id" ref="model_task_management"/>
+            <field name="groups" eval="[Command.link(ref('group_task_manager'))]"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+            <field name="domain_force">[('user_id','!=',user.id)]</field>
+        </record>
+    </data>
+</odoo>

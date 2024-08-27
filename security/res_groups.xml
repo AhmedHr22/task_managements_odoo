@@ -1,0 +1,21 @@
+<odoo>
+         <record id="module_group_task_management" model="ir.module.category">
+            <field name="name">task managements</field>
+            <field name="description">help you handels task and categories</field>
+            <field name="sequence">50</field>
+         </record>
+         
+         <record id="group_task_user" model="res.groups">
+            <field name="name">User :can only see his tasks</field>
+            <field name="category_id" ref="module_group_task_management"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>       
+         </record>
+
+         <record id="group_task_manager" model="res.groups">
+            <field name="name">Manager : Manager can manage all tasks</field>
+            <field name="category_id" ref="module_group_task_management"/>
+            <field name="implied_ids" eval="[(4,ref('group_task_user'))]"/>
+            <field name="users" eval="[(4,ref('base.user_admin'))]"/>
+         </record>
+
+</odoo>
