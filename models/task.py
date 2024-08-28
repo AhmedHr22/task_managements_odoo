@@ -63,12 +63,6 @@ class Task(models.Model):
             else :
                 rec.delay = False
             
-    # tache4
-    @api.constrains('previous_task_id', 'state')
-    def check_previous_task_state(self):
-        for rec in self:
-            if rec.state != 'brouillon' and rec.previous_task_id and rec.previous_task_id.state != "terminer":
-                raise ValidationError('la tache depandante ne peut pas commencer tant que la tache precedante n est pas terminer')
             
     @api.depends('category_id')
     def compute_is_travail_category(self):
