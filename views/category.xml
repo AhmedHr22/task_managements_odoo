@@ -17,8 +17,6 @@
             </field>
         </record>
 
- 
-
         <record id="category_tree_view" model="ir.ui.view">
             <field name="name">category tree</field>
             <field name="model">category.management</field>
