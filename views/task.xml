@@ -34,7 +34,6 @@
                             <field name="is_travail_category" invisible="1"/>
                             <field name="category_id" attrs="{'readonly':[('state','=','terminer')]}" widget="Many2many_tags"/>
                             <field name="description" attrs="{'readonly':[('state','=','terminer')]}"/>
-                            <!-- <field name="titled"/> -->
                         </group>
 
                     </sheet>
