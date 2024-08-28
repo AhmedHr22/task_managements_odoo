@@ -30,12 +30,12 @@
                         </group>
                         
                         <group>
+                            <field name="previous_task_id" attrs="{'invisible': [('is_travail_category', '=', False)]}"/>
+                            <field name="is_travail_category" invisible="1"/>
                             <field name="category_id" attrs="{'readonly':[('state','=','terminer')]}" widget="Many2many_tags"/>
                             <field name="description" attrs="{'readonly':[('state','=','terminer')]}"/>
+                            <!-- <field name="titled"/> -->
                         </group>
-                        
-                       
-                        
 
                     </sheet>
                 </form>
@@ -47,14 +47,14 @@
             <field name="model">task.management</field>
             <field name="arch" type="xml">
                 <tree>
+                    <field name="title"/>
+                    <field name="user_id" readonly="1"/>
                     <field name="description"/>
                     <field name="priority"/>
                     <field name="delay"/>
                     <field name="patern"/>
                     <field name="state"/>
-                    <field name="title"/>
                     <field name="due_date"/>
-                    <field name="user_id" readonly="1"/>
                 </tree>
             </field>
         </record>
