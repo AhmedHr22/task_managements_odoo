@@ -23,6 +23,7 @@
                                 <field name="delay" attrs ="{'readonly':[('state','=','terminer')]}"/>
                             </group>
                             <group>
+                                <field name='attachments_ids' widget='many2many_binary'/>
                                 <field name="user_id" invisible="1" />
                                 <field name="priority" attrs="{'readonly':[('state','=','terminer')]}"/>
                                 <field name="patern" attrs="{'readonly':[('state','=','terminer')],'invisible':[('priority','!=','haute')],'required':[('priority','=','haute')]}"/>
