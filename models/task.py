@@ -74,3 +74,7 @@ class Task(models.Model):
     def compute_is_travail_category(self):
         for rec in self:
             rec.is_travail_category = (rec.category_id == rec.env.ref('task_managments.category_travail', raise_if_not_found=False))
+
+    # tache5
+    attachments_ids = fields.Many2many('ir.attachment',string='Piece jointes')
+    
