@@ -37,7 +37,7 @@ class Task(models.Model):
     #tache1  
     def start(self):
         for rec in self:
-            rec.state = 'en cour'
+            rec.state = 'en_cour'
 
     def in_draft(self):
         for rec in self:

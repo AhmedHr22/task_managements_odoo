@@ -7,15 +7,24 @@
             <field name="arch" type="xml">
                 <form>
                     <header>
-                        <field name="state" widget="statusbar"/>
+                            <button name="start"
+                                    class="btn-primary" 
+                                    string="Commencer" 
+                                    type="object" 
+                                    attrs="{'invisible': [('state', '!=', 'brouillon')],'readonly':[('state','=','terminer')]}"/>
+                            <button name="in_draft" 
+                                    class="btn-secondary" 
+                                    string="Remettre au brouillon" 
+                                    type="object" 
+                                    attrs="{'invisible': [('state', '!=', 'en_cour')],'readonly':[('state','=','terminer')]}"/>
+                            <button name="terminate" 
+                                    class="btn-success" 
+                                    string="Terminer" 
+                                    type="object" 
+                                    attrs="{'invisible': [('state', '!=', 'en_cour')],'readonly':[('state','=','terminer')]}"/>
+                            <field name="state" widget="statusbar"/>
                     </header>
-                    <sheet>
-                        <div class="oe_button_box">
-                            <button name="start" string="Commencer" type="object" attrs="{'invisible': [('state', '!=', 'brouillon')],'readonly':[('state','=','terminer')]}"/>
-                            <button name="in_draft" string="Remettre au brouillon" type="object" attrs="{'invisible': [('state', '!=', 'en cour')],'readonly':[('state','=','terminer')]}"/>
-                            <button name="terminate" string="Terminer" type="object" attrs="{'invisible': [('state', '!=', 'en cour')],'readonly':[('state','=','terminer')]}"/>
-                        </div>
-                        
+                    <sheet>        
                         <group>
                             <group>
                                 <field name="title" attrs="{'readonly':[('state','!=','brouillon')]}"/>
