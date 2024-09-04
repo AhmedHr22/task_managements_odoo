@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_task_wizard_template">
+            <t t-call="web.html_container">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <div class="text-center">
+                            <h2>taches</h2>
+                        </div>
+                        <br/>
+                        <table class='table table-bordred mt32'>
+                            <thead>
+                                <tr>
+                                    <th category_id="th_id" class="text-left">
+                                        <span>#</span>
+                                    </th>
+                                    <th category_id="th_name" class="text-left">
+                                        <span>tache</span>
+                                    </th>
+                                    <th name="th_category" class="text-left">
+                                        <span>Categorie</span>
+                                    </th>
+                                    <th name="th_user" t-as="line">
+                                        <span>utilisateur</span>
+                                    </th>
+                                    <th name="th_state" t-as="line">
+                                        <span>etat</span>
+                                    </th>
+                                    <th name="th_due_date" t-as="line">
+                                        <span>date echeance</span>
+                                    </th>
+                                    <th name="th_delay" t-as="line">
+                                        <span>retard</span>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <t t-foreach='docs' t-as='line'>
+                                <tr t-attf-class='#{"text-danger" if not line.delay else "" }' >
+                                    <td>
+                                        <span t-field='line.id'/>
+                                    </td>
+                                    <td>
+                                        <span t-field='line.title'/>
+                                    </td>
+                                    <td>
+                                        <span t-field='line.category_id'/>
+                                    </td>
+                                    <td>
+                                        <span t-field='line.user_id'/>
+                                    </td>
+                                    <td>
+                                        <span t-field='line.state'/>
+                                    </td>
+                                    <td>
+                                        <span t-field='line.due_date'/>
+                                    </td>
+                                    <td>
+                                        <span t-if='line.delay'>oui</span>
+                                        <span t-if='not line.delay' > non</span>
+                                    </td>
+                                </tr>
+                            </t>
+                        </table>
+                    </div>
+
+                </t>
+            </t>
+    </template>
+</odoo>

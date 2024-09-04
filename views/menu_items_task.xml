@@ -4,7 +4,7 @@
         <menuitem id="task_item_side_menu" name="gestionnaire des taches">
             <menuitem id="task_item_appbar_menu" name="tache" action='task_action_view'/>
             <menuitem id='category_item_appbar_menu' name='categorie' action="category_action_view"/>
+            <menuitem id='task_wizard_menu' name='task wizard' action="task_wizard_action"/>
         </menuitem>   
-    
     </data>
 </odoo>
