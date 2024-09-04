@@ -1,5 +1,5 @@
 from odoo import api,fields,models
-
+from datetime import datetime
 # tache6
 class TaskWizardReport(models.AbstractModel):
     _name="report.task_managments.report_task_wizard_template"
@@ -20,7 +20,7 @@ class TaskWizardReport(models.AbstractModel):
         state = data.get('state')
         only_late = data.get('only_late')
  
-        logging.warning(f'category : {category_id} \n due_date_start : {type(due_date_start)} \n due_date_end : {due_date_end} \n  state:{state} \n only_late: {type(only_late)}')
+        # logging.warning(f'category : {category_id} \n due_date_start : {type(due_date_start)} \n due_date_end : {due_date_end} \n  state:{state} \n only_late: {type(only_late)}')
 
         if category_id:
             domain +=[('category_id','=', category_id)]
@@ -40,7 +40,9 @@ class TaskWizardReport(models.AbstractModel):
         docs = self.env['task.management'].search(domain)
 
         if only_late:
-        docs.filtred(lambda task: task.due_date > self.due_date_start and task.due_date > self.due_date_end)
+            today = datetime.today().date()
+            docs = docs.filtered(lambda task: task.due_date <today)
+            # logging.warning(f"\n\ndocs :{docs.filtered(lambda task: task.due_date <today)} \n today:{today} \n\n")
         return {
             'docs':docs
         }
