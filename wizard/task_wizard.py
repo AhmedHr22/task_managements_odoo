@@ -1,4 +1,5 @@
 from odoo import api,fields,models
+from odoo.exceptions import ValidationError
 
 # tache6
 class TaskWizard(models.TransientModel):
@@ -14,6 +15,15 @@ class TaskWizard(models.TransientModel):
         ('terminer','Terminer')
         ],string='Etat')
     only_late = fields.Boolean(default=False,string="Uniquement en retard")
+
+
+    # @api.constrains('due_date_start','due_date_end')
+    @api.onchange('due_date_start','due_date_end')
+    def check_due_date(self):
+        for rec in self:
+            if rec.due_date_start and rec.due_date_end:
+                if rec.due_date_start > rec.due_date_end:
+                    raise ValidationError('date echeance debut > date echeance fin')
 
 
     def print_report(self):

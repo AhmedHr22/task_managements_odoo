@@ -1,5 +1,6 @@
 from odoo import api,fields,models
 from datetime import datetime
+from odoo.exceptions import ValidationError
 # tache6
 class TaskWizardReport(models.AbstractModel):
     _name="report.task_managments.report_task_wizard_template"
@@ -24,7 +25,7 @@ class TaskWizardReport(models.AbstractModel):
 
         if category_id:
             domain +=[('category_id','=', category_id)]
-
+                
         if due_date_start:
             domain += [('due_date','>',due_date_start)]
 
