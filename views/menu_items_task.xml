@@ -6,6 +6,5 @@
             <menuitem id='category_item_appbar_menu' name='categorie' action="category_action_view"/>
             <menuitem id='task_wizard_menu' name='task wizard' action="task_wizard_action"/>
         </menuitem>   
-    
     </data>
 </odoo>

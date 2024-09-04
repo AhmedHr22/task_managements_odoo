@@ -36,13 +36,12 @@ class TaskWizardReport(models.AbstractModel):
             domain += [('state','=',state)]
 
 
-        logging.warning(f'\n\n =================== domain : {domain} \n\n')
+        # logging.warning(f'\n\n =================== domain : {domain} \n\n')
 
         docs = self.env['task.management'].search(domain)
 
         if only_late:
-            today = datetime.today().date()
-            docs = docs.filtered(lambda task: task.due_date <today)
+            docs = docs.filtered(lambda task: task.delay)
             # logging.warning(f"\n\ndocs :{docs.filtered(lambda task: task.due_date <today)} \n today:{today} \n\n")
         return {
             'docs':docs

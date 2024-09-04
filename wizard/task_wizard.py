@@ -16,20 +16,13 @@ class TaskWizard(models.TransientModel):
         ],string='Etat')
     only_late = fields.Boolean(default=False,string="Uniquement en retard")
 
-
     # @api.constrains('due_date_start','due_date_end')
     @api.onchange('due_date_start','due_date_end')
     def check_due_date(self):
-        for rec in self:
-            if rec.due_date_start and rec.due_date_end:
-                if rec.due_date_start > rec.due_date_end:
-                    raise ValidationError('date echeance debut > date echeance fin')
-
+        if  self.due_date_start and self.due_date_end and self.due_date_start > self.due_date_end:
+            raise ValidationError("La date d'échéance de début doit être supérieure à la date d'échéance de fin")
 
     def print_report(self):
-        import logging
-        log = logging.getLogger()
-        log.info(f"\n--------------self.category_id------------------- {self.category_id}" )
         
         data = {
             'category_id': self.category_id.id,
@@ -40,6 +33,6 @@ class TaskWizard(models.TransientModel):
             "other_info": "aaaaaaa"
         }
 
-        log.info(f"\n--------------------------------- {data}")
+      
         return self.env.ref('task_managments.wizard_report_action').report_action(self,data=data)
     

@@ -5,11 +5,19 @@
         <field name="arch" type="xml">
             <form>
                 <group>
-                    <field name="category_id"/>
-                    <field name="due_date_start"/>
-                    <field name="due_date_end"/>
-                    <field name="only_late"/>
-                    <field name="state"/>
+                    <group>
+                        <field name="state"/>
+                        <field name="category_id"/>
+                    </group>
+
+                    <group>
+                        <field name="due_date_start"/>
+                        <field name="due_date_end"/>
+                    </group>
+                    
+                    <group>
+                        <field name="only_late"/>
+                    </group>
                 </group>
                 <footer>
                     <button string="imprimer rapport" class="btn btn-primary" type="object" name="print_report" />
