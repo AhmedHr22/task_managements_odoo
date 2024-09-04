@@ -1,0 +1,11 @@
+<odoo>
+    <record id="task_details_report" model='ir.actions.report'>
+        <field name="name">task details</field>
+        <field name="model">task.management</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">task_managments.report_task_details_template</field>
+        <field name="report_file">task_managments.report_task_details_template</field>
+        <field name="binding_model_id" ref="model_task_management"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>
