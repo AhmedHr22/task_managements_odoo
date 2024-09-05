@@ -32,7 +32,6 @@ class TaskWizard(models.TransientModel):
             'only_late': self.only_late,
             "other_info": "aaaaaaa"
         }
-
       
         return self.env.ref('task_managments.wizard_report_action').report_action(self,data=data)
     
