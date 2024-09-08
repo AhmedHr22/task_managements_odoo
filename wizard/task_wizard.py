@@ -1,5 +1,6 @@
 from odoo import api,fields,models
 from odoo.exceptions import ValidationError
+import logging
 
 # tache6
 class TaskWizard(models.TransientModel):
@@ -23,7 +24,8 @@ class TaskWizard(models.TransientModel):
             raise ValidationError("La date d'échéance de début doit être supérieure à la date d'échéance de fin")
 
     def print_report(self):
-        
+
+
         data = {
             'category_id': self.category_id.id,
             'due_date_start': self.due_date_start,

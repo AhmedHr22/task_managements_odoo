@@ -1,4 +1,4 @@
-from odoo import api,models,fields
+from odoo import api,models,fields,_
 from odoo.exceptions import ValidationError
 from datetime import datetime
 
@@ -38,9 +38,12 @@ class Task(models.Model):
         default="brouillon",required=True,string="Etat")
     previous_task_id = fields.Many2one('task.management',string="Tache Depandante")
     is_travail_category = fields.Boolean(compute='compute_is_travail_category')
+    sequence = fields.Char(string="Numero",required=True,readonly=True, default="Numéro")
     
     #tache1  
     def start(self):
+        # import logging
+        # logging.warning(f"\n\n create_uid : {self.create_uid} \n \n user_id : {self.user_id}  \n\n")
         for rec in self:
             rec.state = 'en_cour'
 
@@ -83,5 +86,28 @@ class Task(models.Model):
     # tache5
     attachments_ids = fields.Many2many('ir.attachment',string='Piece jointes')
 
-    # verification
+    #tache7
+    @api.model
+    def create(self,vals):
+        category = vals['category_id']
+        vals['sequence'] =self.generate_seq(category)
+        return super(Task,self).create(vals) 
     
+
+    def generate_seq(self,category):
+        import logging
+        self = self.sudo()
+        seq = self.env['ir.sequence'].search([('code','=','task.code'),('category','=',category),('create_uid','=',self.env.user.id)])
+        logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>> {category} \n\n')
+
+        if not seq:
+            seq = self.env['ir.sequence'].create({
+                'name':'Category sequence',
+                'code':"task.code",
+                'prefix':'T',
+                'padding':8,
+                'implementation':'standard',
+                'category' : category
+            })
+
+        return seq._next()
