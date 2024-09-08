@@ -1,4 +1,4 @@
-from odoo import api,models,fields
+from odoo import api,models,fields,_
 from odoo.exceptions import ValidationError
 from datetime import datetime
 
@@ -38,9 +38,12 @@ class Task(models.Model):
         default="brouillon",required=True,string="Etat")
     previous_task_id = fields.Many2one('task.management',string="Tache Depandante")
     is_travail_category = fields.Boolean(compute='compute_is_travail_category')
+    sequence = fields.Char(string="Numero",required=True,readonly=True, default="Numéro")
     
     #tache1  
     def start(self):
+        # import logging
+        # logging.warning(f"\n\n create_uid : {self.create_uid} \n \n user_id : {self.user_id}  \n\n")
         for rec in self:
             rec.state = 'en_cour'
 
@@ -83,5 +86,36 @@ class Task(models.Model):
     # tache5
     attachments_ids = fields.Many2many('ir.attachment',string='Piece jointes')
 
-    # verification
+    #tache7
+    @api.model
+    def create(self,vals):
+        category = vals['category_id']
+        vals['sequence'] =self.generate_seq(category)
+        return super(Task,self).create(vals) 
     
+
+    def create(self, vals):
+        vals['sequence'] = self.generate_numero()
+        return super(Task, self).create(vals)
+    
+    def generate_numero(self):
+        self= self.sudo()
+        # Seaech if a sequence is already exist for the user
+        user_sequence = self.env['ir.sequence'].search([
+            ('code', '=', 'mytasks'),
+            ('create_uid', '=', self.env.user.id),
+        ], limit=1)
+
+        # Create if not exists
+        if not user_sequence:
+            user_sequence = self.env['ir.sequence'].create({
+                'number_next': 1,
+                'padding': 8,
+                'number_increment': 1,
+                'implementation': 'standard',
+                'name': 'Séquence taches',
+                'code': 'mytasks',
+                'prefix': 'T',
+            })
+            
+        return user_sequence._next()
