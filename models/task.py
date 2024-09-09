@@ -40,10 +40,11 @@ class Task(models.Model):
     is_travail_category = fields.Boolean(compute='compute_is_travail_category')
     sequence = fields.Char(string="Numero",required=True,readonly=True, default="Numéro")
     
+    _sql_constraints = [
+        ('unique_sequence', 'Unique(sequence,user_id)','sequence must be unique')
+    ]
     #tache1  
     def start(self):
-        # import logging
-        # logging.warning(f"\n\n create_uid : {self.create_uid} \n \n user_id : {self.user_id}  \n\n")
         for rec in self:
             rec.state = 'en_cour'
 
@@ -88,19 +89,13 @@ class Task(models.Model):
 
     #tache7
     @api.model
-    def create(self,vals):
-        category = vals['category_id']
-        vals['sequence'] =self.generate_seq(category)
-        return super(Task,self).create(vals) 
-    
-
     def create(self, vals):
         vals['sequence'] = self.generate_numero()
         return super(Task, self).create(vals)
     
     def generate_numero(self):
         self= self.sudo()
-        # Seaech if a sequence is already exist for the user
+        # Search if a sequence is already exist for the user
         user_sequence = self.env['ir.sequence'].search([
             ('code', '=', 'mytasks'),
             ('create_uid', '=', self.env.user.id),
