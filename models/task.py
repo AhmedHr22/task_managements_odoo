@@ -38,11 +38,12 @@ class Task(models.Model):
         default="brouillon",required=True,string="Etat")
     previous_task_id = fields.Many2one('task.management',string="Tache Depandante")
     is_travail_category = fields.Boolean(compute='compute_is_travail_category')
-    sequence = fields.Char(string="Numero",required=True,readonly=True, default="Numéro")
+    my_sequence = fields.Char(string="Numero",required=True,readonly=True, default="Numéro")
     
     _sql_constraints = [
-        ('unique_sequence', 'Unique(sequence,user_id)','sequence must be unique')
+        ('unique_my_sequence', 'Unique(my_sequence,user_id)','my_sequence must be unique')
     ]
+    
     #tache1  
     def start(self):
         for rec in self:
@@ -90,7 +91,7 @@ class Task(models.Model):
     #tache7
     @api.model
     def create(self, vals):
-        vals['sequence'] = self.generate_numero()
+        vals['my_sequence'] = self.generate_numero()
         return super(Task, self).create(vals)
     
     def generate_numero(self):

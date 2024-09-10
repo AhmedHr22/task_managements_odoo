@@ -1,6 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <data>
+        
+        <record id="task_kanban_view" model="ir.ui.view">
+            <field name="name">task kanban</field>
+            <field name="model">task.management</field>
+            <field name="arch" type="xml">
+                <kanban group_by_default="state">
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                
+                                <!-- Task Title at the top -->
+                                <div class="o_kanban_record_title">
+                                    <strong><field name="title"/></strong>
+                                </div>
+                                
+                                <br/>
+                                <br/>
+                                
+                                <!-- Due Date below the title -->
+                                <div class="o_kanban_due_date">
+                                    <span><field name="due_date"/></span>
+                                </div>
+                                
+                                <!-- Avatar, Clock, Star, and Red Point below due date -->
+                                <div class="o_kanban_icons" style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                    
+                                    
+                                    <div>
+                                        <span class="fa fa-clock-o" style="margin-left: 10px;"></span>
+                                        
+                                        
+                                        <span class="fa fa-star" style="margin-left: 10px;"></span>
+                                    </div>
+                                    <div>
+                                        <span class="fa fa-circle" style="color: red; margin-left: 10px;"></span>
+
+                                        <span class="fa fa-user" style="font-size: 12px;"></span>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
         <record id="task_form_view" model="ir.ui.view">
             <field name="name">task form</field>
             <field name="model">task.management</field>
@@ -27,7 +75,7 @@
                     <sheet>   
                         <div class='oe_title'>
                             <h1>
-                                <field name="sequence" />
+                                <field name="my_sequence" />
                             </h1>
                         </div>     
                         <group>
@@ -62,7 +110,7 @@
             <field name="arch" type="xml">
                 <tree>
                     <field name="id"/>
-                    <field name="sequence"/>
+                    <field name="my_sequence"/>
                     <field name="title"/>
                     <field name="user_id" readonly="1"/>
                     <field name="description"/>
@@ -78,7 +126,8 @@
         <record id="task_action_view" model="ir.actions.act_window">
             <field name="name">task action</field>
             <field name="res_model">task.management</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'group_by': 'state'}</field>
         </record>
         
     </data>
