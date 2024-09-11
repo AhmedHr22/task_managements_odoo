@@ -43,6 +43,7 @@ class Task(models.Model):
     _sql_constraints = [
         ('unique_sequence', 'Unique(sequence,user_id)','sequence must be unique')
     ]
+    
     #tache1  
     def start(self):
         for rec in self:
