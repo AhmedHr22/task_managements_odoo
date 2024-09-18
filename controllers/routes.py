@@ -26,6 +26,8 @@ class ProductController(http.Controller):
         return request.env['task.management'].sudo().browse(id)
 
     def custom_serializer(self,obj):
+        import logging
+        logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>obj: {obj} \n\n')
         if isinstance(obj,date):
             return obj.strftime('%y-%m-%d')
         raise TypeError(f"type{type(obj)} is not serializable")
@@ -34,7 +36,7 @@ class ProductController(http.Controller):
     @http.route('/api/tasks', type='http', auth='public', methods=['GET'], csrf=False)
     def get_tasks_route(self):
             try:
-                tasks= self.get_tasks(['id', 'title','delay','priority','patern','category_id','due_date','user_id','state','previous_task_id',])
+                tasks= self.get_tasks(['id', 'title','delay','priority','patern','category_id','due_date','user_id','state','previous_task_id','create_date'])
                 tasks_number = len(tasks)
             
                 if not tasks:
