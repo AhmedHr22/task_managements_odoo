@@ -1,9 +1,7 @@
 from odoo import models,api,fields
 
-
 class User(models.Model):
     _inherit = 'res.users'
-
 
     def task_by_category_action(self):
         return {
