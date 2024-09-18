@@ -6,7 +6,7 @@ from datetime import date,datetime
 from odoo.exceptions import ValidationError
 
 # tache9
-class ProductController(http.Controller):
+class TaskController(http.Controller):
     def get_tasks(self,attributes):
         try:
             tasks = request.env['task.management'].sudo().search_read([], fields=attributes)
@@ -25,6 +25,7 @@ class ProductController(http.Controller):
     def get_tasks_by_id(self,id):
         return request.env['task.management'].sudo().browse(id)
 
+
     def custom_serializer(self,obj):
         import logging
         logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>obj: {obj} \n\n')
@@ -35,15 +36,15 @@ class ProductController(http.Controller):
 
     @http.route('/api/tasks', type='http', auth='public', methods=['GET'], csrf=False)
     def get_tasks_route(self):
-            try:
-                tasks= self.get_tasks(['id', 'title','delay','priority','patern','category_id','due_date','user_id','state','previous_task_id','create_date'])
-                tasks_number = len(tasks)
-            
-                if not tasks:
-                    return Response(json.dumps({'status':'400','error': 'No tasks found'}), content_type='application/json')
-                return Response(json.dumps({'method':'GET','status':'200',"tasks":tasks,"nombreTasks":tasks_number},default=self.custom_serializer), content_type='application/json')
-            except Exception as e:
-                return Response(json.dumps({'status':'500','error': 'failed to get tasks'}), content_type='application/json')
+        try:
+            tasks= self.get_tasks(['id', 'title','delay','priority','patern','category_id','due_date','user_id','state','previous_task_id','create_date'])
+            tasks_number = len(tasks)
+        
+            if not tasks:
+                return Response(json.dumps({'status':'400','error': 'No tasks found'}), content_type='application/json')
+            return Response(json.dumps({'method':'GET','status':'200',"tasks":tasks,"nombreTasks":tasks_number},default=self.custom_serializer), content_type='application/json')
+        except Exception as e:
+            return Response(json.dumps({'status':'500','error': 'failed to get tasks'}), content_type='application/json')
 
 
     @http.route('/api/tasks/<int:task_id>',type="http",auth="public",methods=['GET'],csrf=False)
@@ -105,7 +106,6 @@ class ProductController(http.Controller):
 
             if not task:
                 return {'status':'400','error':'task not found'}
-
             
             if 'id' in task_data: 
                 task_data.pop('id')
