@@ -27,8 +27,6 @@ class TaskController(http.Controller):
 
 
     def custom_serializer(self,obj):
-        import logging
-        logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>obj: {obj} \n\n')
         if isinstance(obj,date):
             return obj.strftime('%y-%m-%d')
         raise TypeError(f"type{type(obj)} is not serializable")
@@ -44,7 +42,7 @@ class TaskController(http.Controller):
                 return Response(json.dumps({'status':'400','error': 'No tasks found'}), content_type='application/json')
             return Response(json.dumps({'method':'GET','status':'200',"tasks":tasks,"nombreTasks":tasks_number},default=self.custom_serializer), content_type='application/json')
         except Exception as e:
-            return Response(json.dumps({'status':'500','error': 'failed to get tasks'}), content_type='application/json')
+            return Response(json.dumps({'status':'500','error': f"failed to get tasks {e}"}), content_type='application/json')
 
 
     @http.route('/api/tasks/<int:task_id>',type="http",auth="public",methods=['GET'],csrf=False)
@@ -59,7 +57,7 @@ class TaskController(http.Controller):
             task_data = task.read()[0] 
             return Response(json.dumps(task_data, default=self.custom_serializer), mimetype='application/json')
         except Exception as e:
-            return Response(json.dumps({'status':'500','error': 'failed to get tasks by id'}), mimetype='application/json')
+            return Response(json.dumps({'status':'500','error': f"failed to get tasks by id {e}"}), mimetype='application/json')
     
     
     @http.route('/api/tasks',type='json',auth='public',methods=['POST'],csrf=False)
@@ -125,7 +123,7 @@ class TaskController(http.Controller):
     @http.route('/api/tasks/<int:task_id>',auth='public',type='http',methods=['DELETE'],csrf=False)
     def task_delete_route(self,task_id):
         try:
-            task= request.env['task.management'].browse(task_id)
+            # task= request.env['task.management'].browse(task_id)
             task = self.get_tasks_by_id(task_id)
 
             if not task:
