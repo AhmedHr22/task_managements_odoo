@@ -31,7 +31,23 @@ class GeneralRoutes(http.Controller):
     @http.route("/api/<string:model>",auth='public',methods=['GET'],csrf=False,type='http')
     def get_records_route(self,model):
         try:
-            records = self.get_records(attributes=['id', 'title','delay','priority','patern','category_id','due_date','user_id','state','previous_task_id','create_date'],model=model)
+            attributes = request.params.get("attributes")
+            import logging
+            logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>attributes_params : {attributes} \n\n')
+            
+            if not attributes :
+                attributes = request.httprequest.headers.get("attributes")
+                import logging
+                logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>attribute_header : {attributes} \n\n')
+            
+            if attributes:
+                attributes = attributes.split(',')
+                import logging
+                logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>attributes_list : {attributes} \n\n')
+            else:
+                attributes=[]
+
+            records = self.get_records(attributes=attributes,model=model)
             import logging
             logging.info(f'\n\n >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> info >>>>>>>>>>>>>>>>>>>>>>records : {records} \n\n')
             record_number = len(records)
